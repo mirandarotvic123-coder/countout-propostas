@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial 2026-001 — F. V. T. COM. DE BOVINOS LTDA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #8dc63f;
+    --green-dim: rgba(141,198,63,0.15);
+    --green-border: rgba(141,198,63,0.3);
+    --bg: #0d0d0d;
+    --bg2: #111111;
+    --bg3: #161616;
+    --bg4: #1a1a1a;
+    --text: #ffffff;
+    --text-muted: #a0a0a0;
+    --text-dim: #6a6a6a;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* PROGRESS BAR */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--green), #b5e05a);
+    z-index: 9999;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px rgba(141,198,63,0.6);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 3px; left: 0; right: 0;
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+    background: rgba(13,13,13,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+  .nav-logo span.green { color: var(--green); }
+  .nav-logo span.white { color: #ffffff; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    transition: color 0.2s;
+    letter-spacing: 0.2px;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  .nav-badge {
+    background: var(--green-dim);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-muted);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .hero-geo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .hero-geo::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -5%;
+    width: 70%;
+    height: 130%;
+    background: linear-gradient(135deg, transparent 0%, transparent 49.5%, rgba(141,198,63,0.04) 49.5%, rgba(141,198,63,0.04) 50.5%, transparent 50.5%);
+    background-size: 60px 60px;
+    transform: rotate(-8deg);
+  }
+  .hero-geo::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%;
+    height: 100%;
+    background: radial-gradient(ellipse at 80% 20%, rgba(141,198,63,0.07) 0%, transparent 60%);
+  }
+
+  .hero-diagonal {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(141,198,63,0.03) 100%);
+    clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(141,198,63,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(141,198,63,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-dim);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.7; }
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+  }
+  .hero-title .accent { color: var(--green); }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 560px;
+    margin-bottom: 56px;
+    line-height: 1.7;
+  }
+
+  .hero-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 860px;
+  }
+
+  .hero-meta-item {
+    background: var(--bg2);
+    padding: 22px 24px;
+    transition: background 0.2s;
+  }
+  .hero-meta-item:hover { background: var(--bg3); }
+
+  .hero-meta-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .hero-meta-value {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .hero-meta-value.green { color: var(--green); }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 40px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--green);
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-weight: 300;
+    font-size: 1rem;
+    max-width: 600px;
+    line-height: 1.7;
+  }
+
+  /* SOBRE */
+  #sobre {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .sobre-left {}
+
+  .quote-block {
+    margin: 32px 0;
+    padding: 28px 32px;
+    background: var(--bg3);
+    border-left: 3px solid var(--green);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .quote-block p {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .quote-block cite {
+    display: block;
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--green);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .sobre-right {}
+
+  .client-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+
+  .client-card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 20px;
+  }
+
+  .client-info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .client-info-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  .client-info-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .client-info-list li .label { color: var(--text-dim); font-weight: 400; }
+  .client-info-list li .value { color: var(--text); font-weight: 500; text-align: right; }
+  .client-info-list li .value.green { color: var(--green); }
+
+  .sobre-body {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .highlight-tag {
+    display: inline-block;
+    background: var(--green-dim);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+    margin: 2px;
+  }
+
+  .tags-wrap { margin-top: 16px; }
+
+  /* ESCOPO */
+  #escopo { background: var(--bg); }
+
+  .escopo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+
+  .escopo-card {
+    background: var(--bg2);
+    padding: 40px 36px;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .escopo-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .escopo-card:hover { background: var(--bg3); }
+  .escopo-card:hover::before { transform: scaleX(1); }
+
+  .escopo-number {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 3rem;
+    color: rgba(141,198,63,0.12);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+  }
+
+  .escopo-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  .escopo-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  .escopo-benefit {
+    font-size: 0.85rem;
+    color: rgba(141,198,63,0.85);
+    font-weight: 400;
+    line-height: 1.6;
+    padding: 12px 16px;
+    background: rgba(141,198,63,0.06);
+    border-radius: 8px;
+    border-left: 2px solid var(--green);
+    margin-bottom: 20px;
+  }
+
+  .escopo-tag {
+    display: inline-block;
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .escopo-items {
+    list-style: none;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .escopo-items li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .escopo-items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-size: 0.78rem;
+  }
+
+  /* CRONOGRAMA */
+  #cronograma {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline {
+    position: relative;
+    margin-top: 56px;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--green) 0%, rgba(141,198,63,0.1) 100%);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+    padding-left: 36px;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -40px;
+    top: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg2);
+    border: 2px solid var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  .timeline-dot-inner {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  .timeline-week {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .timeline-phase {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    letter-spacing: -0.2px;
+  }
+
+  .timeline-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .timeline-deliverables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .deliverable-tag {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 400;
+  }
+
+  /* INVESTIMENTO */
+  #investimento { background: var(--bg); }
+
+  .inv-table-wrap {
+    margin-top: 48px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .inv-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .inv-table thead tr {
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .inv-table th {
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .inv-table th:last-child { text-align: right; }
+
+  .inv-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    transition: background 0.2s;
+  }
+
+  .inv-table tbody tr:hover { background: var(--bg3); }
+  .inv-table tbody tr:last-child { border-bottom: none; }
+
+  .inv-table td {
+    padding: 20px 24px;
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .inv-table td:last-child {
+    text-align: right;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .inv-table td .service-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--green);
+    margin-right: 8px;
+  }
+
+  .inv-table td .service-desc {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    display: block;
+    margin-top: 3px;
+    font-weight: 300;
+  }
+
+  .inv-table tfoot tr {
+    background: var(--bg3);
+    border-top: 2px solid var(--green-border);
+  }
+
+  .inv-table tfoot td {
+    padding: 20px 24px;
+    font-weight: 500;
+  }
+
+  .inv-table tfoot td:first-child {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+  }
+
+  .inv-table tfoot td:last-child {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--green);
+    text-align: right;
+    letter-spacing: -0.5px;
+  }
+
+  /* TERMOS */
+  #termos {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .termos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+
+  .termo-card {
+    background: var(--bg2);
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+  .termo-card:hover { background: var(--bg3); }
+
+  .termo-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--green-dim);
+    border: 1px solid var(--green-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+  }
+
+  .termo-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+  }
+
+  .termo-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.75;
+  }
+
+  /* CTA */
+  #cta {
+    background: var(--bg);
+    text-align: center;
+    padding: 100px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(141,198,63,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .cta-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 44px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green);
+    color: #0d0d0d;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 16px 32px;
+    border-radius: 8px;
+    transition: all 0.25s;
+    letter-spacing: 0.2px;
+    position: relative;
+  }
+
+  .btn-whatsapp:hover {
+    background: #a0d94a;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(141,198,63,0.25);
+  }
+
+  .btn-whatsapp svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .btn-arrow {
+    font-size: 0.85rem;
+    margin-left: 4px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+
+  .footer-text {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-weight: 300;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-badge { display: none; }
+
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 67px;
+      left: 0; right: 0;
+      background: rgba(13,13,13,0.98);
+      backdrop-filter: blur(16px);
+      padding: 24px 20px;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      z-index: 997;
+    }
+
+    section { padding: 70px 20px; }
+    #hero { padding: 110px 20px 70px; }
+
+    .hero-meta-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sobre-grid { grid-template-columns: 1fr; gap: 40px; }
+
+    .escopo-grid { grid-template-columns: 1fr; }
+
+    .termos-grid { grid-template-columns: 1fr; }
+
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 20px; }
+
+    .inv-table th:nth-child(2),
+    .inv-table td:nth-child(2) { display: none; }
+
+    .timeline { padding-left: 32px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-meta-grid { grid-template-columns: 1fr 1fr; }
+    .hero-meta-item { padding: 16px 14px; }
+    .hero-meta-value { font-size: 0.8rem; }
+  }
+
+  /* SCROLL ANIMATIONS - visible by default */
+  .fade-up {
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <span class="green">Count</span><span class="white">out'</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#escopo">Escopo</a></li>
+    <li><a href="#cronograma">Cronograma</a></li>
+    <li><a href="#investimento">Investimento</a></li>
+    <li><a href="#termos">Termos</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-badge">Proposta Nº 2026-001</span>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-geo"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-diagonal"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Proposta Comercial Exclusiva</div>
+    <h1 class="hero-title">
+      Contabilidade estratégica<br>para quem move<br><span class="accent">o agronegócio paraense.</span>
+    </h1>
+    <p class="hero-subtitle">
+      Uma proposta desenhada especialmente para a Agropecuária Toledo III — porque o comércio atacadista de bovinos exige muito mais que lançamentos: exige inteligência contábil e financeira de verdade.
+    </p>
+    <div class="hero-meta-grid">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Preparada por</div>
+        <div class="hero-meta-value green">Countout Assessoria</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Para</div>
+        <div class="hero-meta-value">Agropecuária Toledo III</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Válida até</div>
+        <div class="hero-meta-value">28 de maio de 2026</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Prazo de entrega</div>
+        <div class="hero-meta-value">Duas semanas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-left">
+        <span class="section-label">Quem somos</span>
+        <h2 class="section-title">Contabilidade que entende o campo.</h2>
+        <p class="sobre-body">
+          A Countout Assessoria Contábil e Financeira nasceu com um propósito claro: oferecer suporte técnico de alto nível para empresas que movimentam a economia real do Brasil. Atuamos com rigor técnico, domínio das obrigações fiscais e uma comunicação direta com nossos clientes — sem burocracia desnecessária, sem ruídos.
+        </p>
+        <p class="sobre-body">
+          Entendemos que o setor de comércio atacadista de animais vivos tem dinâmicas únicas: sazonalidade nas negociações, volumes expressivos por operação, exigências sanitárias que impactam o faturamento e a necessidade de demonstrativos financeiros confiáveis para acesso a crédito e tomada de decisão ágil. Nossa equipe está preparada para essa realidade.
+        </p>
+        <div class="quote-block">
+          <p>"A diferença entre uma empresa que cresce e uma que estagna está na qualidade das informações que ela tem para decidir. Nós fornecemos essas informações."</p>
+          <cite>— Equipe Countout</cite>
+        </div>
+        <div class="tags-wrap">
+          <span class="highlight-tag">Agronegócio</span>
+          <span class="highlight-tag">Comércio Atacadista</span>
+          <span class="highlight-tag">SPED / EFD / ECF</span>
+          <span class="highlight-tag">Gestão Fiscal</span>
+          <span class="highlight-tag">Norte do Brasil</span>
+        </div>
+      </div>
+      <div class="sobre-right">
+        <div class="client-card">
+          <div class="client-card-title">Dados do Cliente</div>
+          <ul class="client-info-list">
+            <li>
+              <span class="label">Razão Social</span>
+              <span class="value">F. V. T. Com. de Bovinos Ltda</span>
+            </li>
+            <li>
+              <span class="label">Nome Fantasia</span>
+              <span class="value">Agropecuária Toledo III</span>
+            </li>
+            <li>
+              <span class="label">Contato</span>
+              <span class="value green">Sarah</span>
+            </li>
+            <li>
+              <span class="label">CNPJ</span>
+              <span class="value">12.222.935/0001-00</span>
+            </li>
+            <li>
+              <span class="label">Localização</span>
+              <span class="value">São Domingos do Araguaia / PA</span>
+            </li>
+            <li>
+              <span class="label">Atividade Principal</span>
+              <span class="value">Comércio Atacadista de Animais Vivos</span>
+            </li>
+            <li>
+              <span class="label">Capital Social</span>
+              <span class="value green">R$ 500.000,00</span>
+            </li>
+            <li>
+              <span class="label">Porte</span>
+              <span class="value">Empresa de Pequeno Porte (EPP)</span>
+            </li>
+            <li>
+              <span class="label">Natureza Jurídica</span>
+              <span class="value">Sociedade Empresária Limitada</span>
+            </li>
+            <li>
+              <span class="label">Data de Abertura</span>
+              <span class="value">09 de julho de 2010</span>
+            </li>
+            <li>
+              <span class="label">Situação Cadastral</span>
+              <span class="value green">✓ Ativa</span>
+            </li>
+          </ul>
+        </div>
+        <p class="sobre-body" style="font-size:0.88rem;">
+          Com mais de 14 anos de operação e capital social de R$ 500.000,00, a Agropecuária Toledo III é uma empresa consolidada no mercado de bovinos do sudeste paraense. Nossa proposta reconhece esse histórico e oferece uma estrutura contábil à altura da maturidade do seu negócio.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESC
